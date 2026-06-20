@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="30">
+<title>「扫码点餐」功能 PRD</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font: 16px/1.75 -apple-system, "PingFang SC", system-ui, sans-serif;
+         margin: 0; background: #0f1115; color: #d7dbe0;
+         display: flex; justify-content: center; padding: 5vh 16px 12vh; }
+  .doc { width: 100%; max-width: 760px; }
+  .meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+          font-size: 13px; color: #9aa3af; margin-bottom: 28px; }
+  .badge { background: #1f2530; border: 1px solid #2c3340; border-radius: 999px;
+           padding: 3px 12px; }
+  .badge.live::before { content: "● "; color: #22c55e; }
+  h1 { font-size: 30px; margin: 0 0 14px; line-height: 1.3; }
+  h2 { font-size: 22px; margin: 36px 0 12px; padding-bottom: 8px;
+       border-bottom: 1px solid #232834; }
+  h3 { font-size: 17px; margin: 24px 0 8px; color: #c2c8d0; }
+  p { margin: 12px 0; }
+  a { color: #60a5fa; }
+  strong { color: #f1f3f5; }
+  code { background: #1c2129; border: 1px solid #2a313c; border-radius: 5px;
+         padding: 1px 6px; font-size: .88em; font-family: ui-monospace, Menlo, monospace; }
+  pre { background: #14181f; border: 1px solid #232834; border-radius: 10px;
+        padding: 16px; overflow-x: auto; }
+  pre code { background: none; border: none; padding: 0; color: #9fd3ff; }
+  blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid #6366f1;
+               background: #161a21; border-radius: 0 8px 8px 0; color: #aeb6c2; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 6px 0; }
+  li.task { list-style: none; margin-left: -22px; }
+  hr { border: none; border-top: 1px solid #232834; margin: 28px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14px; }
+  th, td { border: 1px solid #2a313c; padding: 8px 12px; text-align: left; }
+  th { background: #1a1f28; color: #e6e8eb; }
+  footer { margin-top: 48px; font-size: 12px; color: #5b6472; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="doc">
+    <div class="meta">
+      <span class="badge live">实时同步</span>
+      <span class="badge">v0.3</span>
+      <span class="badge">最后更新 2026-06-20 16:44</span>
+    </div>
+    <h1>「扫码点餐」功能 PRD</h1>
+<blockquote>状态:<strong>评审中</strong> · 负责人:诗轩 · 版本 v0.3</blockquote>
+<h2>1. 背景与目标</h2>
+<p>堂食高峰期人工点餐排队严重,服务员人力紧张。引入「扫码点餐」让顾客<strong>自助下单、自助结算</strong>,降低人力成本、提升翻台率。</p>
+<ul><li><strong>北极星指标</strong>:扫码下单占堂食订单比例 ≥ 40%</li><li><strong>次要指标</strong>:平均点餐时长从 4min 降至 1.5min</li></ul>
+<h2>2. 用户故事</h2>
+<table><thead><tr><th>角色</th><th>我想要</th><th>以便</th></tr></thead><tbody><tr><td>顾客</td><td>扫桌上二维码直接看菜单点单</td><td>不用等服务员</td></tr><tr><td>顾客</td><td>在手机上直接微信/支付宝付款</td><td>不用去前台排队</td></tr><tr><td>后厨</td><td>实时收到带桌号的订单</td><td>准确出餐不串台</td></tr><tr><td>店长</td><td>看到每桌实时点餐状态</td><td>调度人力</td></tr></tbody></table>
+<h2>3. 功能范围</h2>
+<h3>3.1 本期做(v1)</h3>
+<ol><li>扫码 → 进入对应桌号的点餐页</li><li>菜单浏览、加购、备注、提交订单</li><li>微信 / 支付宝在线支付</li><li>订单推送到后厨打印机</li></ol>
+<h3>3.2 本期不做(明确砍掉)</h3>
+<ul><li>会员积分 / 优惠券(下一期)</li><li>多人同桌拼单</li><li>英文菜单</li></ul>
+<h2>4. 关键流程</h2>
+<pre><code>扫码 → 选桌确认 → 浏览菜单 → 加购物车 → 提交 → 支付 → 后厨接单</code></pre>
+<h2>5. 验收标准</h2>
+<ul><li class="task">☐ 扫码 3 秒内进入正确桌号页面</li><li class="task">☐ 支付成功率 ≥ 99%,失败可重试</li><li class="task">☐ 订单 5 秒内出现在后厨</li><li class="task">☐ 并发 50 桌同时下单不丢单</li></ul>
+<h2>6. 非功能需求</h2>
+<ul><li>页面首屏加载 &lt; 1.5s(弱网 4G)</li><li>支付链路全程 HTTPS</li><li>订单数据保留 ≥ 1 年</li></ul>
+<h2>7. 待确认 ❓</h2>
+<ul><li>支付手续费由谁承担?(等财务确认)</li><li>是否需要桌号纠错机制(扫错桌)?</li></ul>
+    <footer>页面每 30s 自动刷新 · 内容更新后约 30~60s 上线 · 由 generate.py 渲染</footer>
+  </div>
+</body>
+</html>

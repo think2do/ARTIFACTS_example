@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /Users/shixuan/qieman_project/artifacts_project0619/deploy.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
